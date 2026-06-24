@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>辰妍生活選品｜廚下飲水機比較報告 v1</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Noto Sans TC','Microsoft JhengHei',sans-serif; background:#f4f2ec; color:#2d2d2d; }
+
+/* ── Update banner ── */
+.update-bar {
+  background:#2d2d2d; color:#e8c9a0;
+  text-align:center; padding:7px 16px;
+  font-size:0.75rem; letter-spacing:0.5px;
+  display:flex; align-items:center; justify-content:center; gap:10px;
+}
+.update-bar .dot { width:7px;height:7px;border-radius:50%;background:#4caf50;display:inline-block;animation:pulse 2s infinite; }
+@keyframes pulse{ 0%,100%{opacity:1} 50%{opacity:.4} }
+
+/* ── Header ── */
+header {
+  background:linear-gradient(135deg,#1e2348 0%,#3d4090 55%,#6068b8 100%);
+  color:white; padding:28px 24px 24px; text-align:center;
+}
+header h1 { font-size:1.6rem; font-weight:800; letter-spacing:2px; }
+header p  { margin-top:6px; font-size:0.83rem; opacity:.85; }
+.pbadges { display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:13px; }
+.pbadge {
+  background:rgba(255,255,255,.2); border:1px solid rgba(255,255,255,.4);
+  border-radius:20px; padding:3px 12px; font-size:.72rem; font-weight:600;
+}
+
+/* ── Water Note ── */
+.water-note-wrap { max-width:1200px; margin:20px auto 0; padding:0 24px; }
+.water-note {
+  background:#e8f4e8; border-left:4px solid #2e7d32;
+  padding:14px 20px; border-radius:10px;
+}
+.water-note-title { font-size:.82rem; font-weight:800; color:#1b5e20; margin-bottom:6px; }
+.water-note-body  { font-size:.75rem; color:#2d4a2d; line-height:1.75; }
+.water-note-tags  { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+.wnt { padding:2px 10px; border-radius:12px; font-size:.68rem; font-weight:700; }
+.wnt-green  { background:#c8e6c9; color:#1b5e20; }
+.wnt-orange { background:#ffe0b2; color:#e65100; }
+.wnt-red    { background:#ffcdd2; color:#c62828; }
+
+/* ── Tabs ── */
+.tabwrap { background:white; border-bottom:1px solid #ede8e3; margin-top:16px; }
+.tab-bar { display:flex; max-width:1200px; margin:0 auto; padding:0 24px; overflow-x:auto; }
+.tab-btn {
+  padding:13px 22px; border:none; background:none;
+  font-size:.88rem; font-weight:700; color:#aaa; cursor:pointer;
+  border-bottom:3px solid transparent; margin-bottom:-1px;
+  transition:all .2s; white-space:nowrap;
+}
+.tab-btn:hover { color:#c4634e; }
+.tab-btn.active { color:#1e2348; border-bottom-color:#c4634e; }
+
+/* ── Search ── */
+.searchwrap { background:white; padding:10px 24px 14px; border-bottom:1px solid #ede8e3; }
+.searchwrap input {
+  max-width:700px; display:block; margin:0 auto;
+  width:100%; padding:9px 16px;
+  border:2px solid #d5d2c8; border-radius:24px;
+  font-size:.88rem; outline:none; background:#f4f2ec;
+  transition:border-color .2s;
+}
+.searchwrap input:focus { border-color:#c4634e; background:white; }
+
+/* ── Page body ── */
+.page-body { max-width:1200px; margin:0 auto; padding:0 24px 48px; }
+
+/* ── Section header ── */
+.scenario-section { margin-top:28px; }
+.scenario-section.hidden { display:none; }
+.scene-hdr {
+  display:flex; align-items:center; gap:14px;
+  padding:16px 22px; border-radius:16px; margin-bottom:16px;
+  background:#eceef8; border-left:4px solid #3d4090;
+}
+.scene-icon {
+  width:50px; height:50px; border-radius:13px;
+  background:rgba(61,64,144,.15);
+  display:flex; align-items:center; justify-content:center; font-size:1.5rem; flex-shrink:0;
+}
+.scene-text h2 { font-size:1.2rem; font-weight:800; color:#1e2348; }
+.scene-text p  { font-size:.78rem; margin-top:2px; color:#4a4e80; }
+.scene-count {
+  margin-left:auto; padding:4px 14px; border-radius:20px;
+  font-size:.75rem; font-weight:700; color:white; background:#3d4090;
+}
+
+/* ── Card grid ── */
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:18px; }
+
+.card {
+  background:white; border-radius:16px; overflow:hidden;
+  box-shadow:0 2px 10px rgba(0,0,0,.06); border:1.5px solid #e5e2db;
+  display:flex; flex-direction:column;
+  transition:transform .2s,box-shadow .2s;
+}
+.card:hover { transform:translateY(-4px); box-shadow:0 10px 28px rgba(0,0,0,.11); }
+.card.hidden { display:none; }
+
+/* Card header */
+.card-hdr {
+  padding:15px 17px 11px;
+  display:flex; align-items:flex-start; gap:11px; position:relative;
+  background:linear-gradient(135deg,#2d3474,#3d4898);
+}
+.rank-badge {
+  position:absolute; top:11px; right:11px;
+  padding:3px 9px; border-radius:20px;
+  background:#c4634e; color:#fff;
+  font-size:.68rem; font-weight:800;
+}
+.ro-badge {
+  position:absolute; top:36px; right:11px;
+  padding:2px 8px; border-radius:10px;
+  font-size:.63rem; font-weight:800; white-space:nowrap;
+}
+.ro-builtin  { background:#4caf50; color:#fff; }
+.ro-optional { background:#ff9800; color:#fff; }
+.ro-none     { background:#78909c; color:#fff; }
+
+.eicon {
+  width:46px; height:46px; border-radius:11px;
+  background:rgba(196,99,78,.25); border:1px solid rgba(196,99,78,.45);
+  display:flex; align-items:center; justify-content:center; font-size:1.7rem; flex-shrink:0;
+}
+.cbrand { font-size:.68rem; color:#a0aacc; font-weight:700; letter-spacing:.3px; }
+.cname  { font-size:.88rem; font-weight:700; margin-top:3px; line-height:1.35; padding-right:28px; color:#fff; }
+
+/* Feature pills */
+.prow { display:flex; flex-wrap:wrap; gap:5px; padding:9px 17px 0; }
+.pp { font-size:.65rem; font-weight:700; padding:2px 8px; border-radius:7px; }
+.pp-ro     { background:#e8f5e8; color:#2e7d32; }
+.pp-noRO   { background:#e3f2fd; color:#1565c0; }
+.pp-hot    { background:#fce8e8; color:#b71c1c; }
+.pp-stored { background:#fff8e1; color:#f57f17; }
+.pp-unit1  { background:#e8eaf6; color:#283593; }
+.pp-unit2  { background:#f3e5f5; color:#6a1b9a; }
+
+/* ── Utility rating ── */
+.utility-row {
+  display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+  padding:8px 17px 0;
+}
+.utility-label { font-size:.63rem; font-weight:700; color:#8b5e52; white-space:nowrap; min-width:54px; }
+.utility-stars .son  { color:#f5a623; }
+.utility-stars .soff { color:#ddd; }
+.utility-stars { font-size:.85rem; letter-spacing:1px; }
+.rec-badge { font-size:.65rem; font-weight:800; padding:2px 9px; border-radius:10px; white-space:nowrap; }
+.rec-must   { background:#fff3cd; color:#7a4f00; border:1px solid #f5c542; }
+.rec-strong { background:#d4edda; color:#155724; border:1px solid #5ab870; }
+.rec-maybe  { background:#cce5ff; color:#004085; border:1px solid #74b0f5; }
+
+/* ── Spec grid ── */
+.spec-section {
+  margin:10px 17px 0;
+  background:#f4f2ec; border-radius:10px; padding:10px 12px;
+}
+.spec-title { font-size:.65rem; font-weight:800; color:#8b5e52; margin-bottom:7px; text-transform:uppercase; letter-spacing:.5px; }
+.spec-grid  { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
+.spec-item  {
+  background:white; border-radius:8px; padding:7px 6px;
+  border:1px solid #e5e2db; text-align:center;
+  display:flex; flex-direction:column; align-items:center; gap:3px;
+}
+.spec-label { font-size:.63rem; color:#8b5e52; font-weight:800; }
+.spec-value { font-size:.72rem; font-weight:700; color:#1e2348; line-height:1.3; }
+.spec-sub   { font-size:.6rem; color:#999; line-height:1.3; }
+
+/* ── North compatibility row ── */
+.north-row {
+  display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+  padding:6px 17px 0;
+}
+.north-label { font-size:.63rem; font-weight:700; color:#1565c0; white-space:nowrap; min-width:54px; }
+.north-stars { font-size:.85rem; letter-spacing:1px; }
+.north-stars .son  { color:#1565c0; }
+.north-stars .soff { color:#ddd; }
+.north-note { font-size:.63rem; color:#546e7a; }
+
+/* ── Price row ── */
+.price-row {
+  display:flex; align-items:baseline; gap:6px; flex-wrap:wrap;
+  padding:6px 17px 0;
+}
+.price-label { font-size:.63rem; font-weight:700; color:#8b5e52; white-space:nowrap; }
+.price-val   { font-size:.82rem; font-weight:800; color:#c4634e; }
+.price-note  { font-size:.62rem; color:#aaa; }
+
+/* ── Voice score ── */
+.voice-score-section {
+  margin:8px 17px 0;
+  display:flex; align-items:center; gap:10px;
+}
+.voice-label-text { font-size:.68rem; font-weight:700; color:#8b5e52; white-space:nowrap; }
+.voice-bar-wrap { flex:1; }
+.voice-bg { background:#e8e6e0; border-radius:8px; height:10px; overflow:hidden; }
+.voice-fill {
+  height:100%; border-radius:8px;
+  background:linear-gradient(90deg,#c4634e,#d4886e);
+  transition:width 1.2s ease;
+}
+.voice-pct   { font-size:.9rem; font-weight:800; color:#1e2348; min-width:38px; text-align:right; }
+.voice-grade { font-size:.62rem; font-weight:700; padding:2px 7px; border-radius:8px; white-space:nowrap; }
+.grade-a { background:#c8e6c9; color:#1b5e20; }
+.grade-b { background:#bbdefb; color:#0d47a1; }
+.grade-c { background:#f5f5f5; color:#757575; }
+
+/* Buzz */
+.buzz { padding:9px 17px 0; font-size:.78rem; color:#666; line-height:1.65; }
+
+/* Pros / Cons */
+.pros-cons { display:grid; grid-template-columns:1fr 1fr; gap:7px; padding:11px 17px; flex:1; }
+.pro-box, .con-box { background:#f4f2ec; border-radius:9px; padding:8px 10px; border:1px solid #e8e6e0; }
+.pc-t { font-size:.66rem; font-weight:800; color:#1e2348; margin-bottom:4px; }
+.pc-list { list-style:none; }
+.pc-list li { font-size:.73rem; color:#444; line-height:1.5; padding:1px 0; border-bottom:1px dashed rgba(0,0,0,.05); }
+.pc-list li:last-child { border-bottom:none; }
+.pro-box .pc-list li::before { content:'✓ '; color:#1e2348; }
+.con-box .pc-list li::before { content:'✗ '; color:#c4634e; }
+
+/* Verdict */
+.verdict {
+  margin:0 17px 9px; padding:7px 10px; border-radius:8px;
+  font-size:.74rem; font-weight:600; line-height:1.5;
+  background:#f4f2ec; color:#1e2348; border-left:3px solid #c4634e;
+}
+
+/* Link */
+.card-link {
+  display:block; text-align:center; padding:9px;
+  border-top:1px solid #e8e6e0; color:#c4634e;
+  font-size:.75rem; font-weight:700; text-decoration:none;
+  background:#fff; transition:background .18s; letter-spacing:.3px;
+}
+.card-link:hover { background:#f4f2ec; }
+
+/* Empty */
+.empty { text-align:center; padding:60px; color:#bbb; font-size:.9rem; }
+
+/* Footnote */
+.footnote {
+  max-width:1200px; margin:0 auto 8px; padding:0 24px;
+  font-size:.7rem; color:#bbb; line-height:1.7;
+}
+footer {
+  text-align:center; padding:18px; font-size:.7rem; color:#bbb;
+  border-top:1px solid #eee; background:white;
+}
+</style>
+</head>
+<body>
+
+<!-- ── Update bar ── -->
+<div class="update-bar">
+  <span class="dot"></span>
+  最新更新日期：<strong>2026年6月24日</strong>　｜　資料版本 v1　｜　主題：廚下飲水機品牌比較（北部水質版）
+</div>
+
+<!-- ── Header ── -->
+<header>
+  <h1>辰妍生活選品｜廚下飲水機比較報告</h1>
+  <p>市場前四大品牌 ＋ 千山淨水 · 有 RO ／ 非 RO 全比較 · 北部翡翠水庫水質適配分析</p>
+  <div class="pbadges">
+    <span class="pbadge">賀眾牌 ACUO</span>
+    <span class="pbadge">台灣櫻花 SAKURA</span>
+    <span class="pbadge">千山淨水 CSWater</span>
+    <span class="pbadge">3M</span>
+    <span class="pbadge">愛惠浦 EVERPURE</span>
+    <span class="pbadge">PTT E-appliance</span>
+    <span class="pbadge">Dcard 居家版</span>
+    <span class="pbadge">北部老管線適配</span>
+  </div>
+</header>
+
+<!-- ── North water note ── -->
+<div class="water-note-wrap">
+  <div class="water-note">
+    <div class="water-note-title">🚰 北部用水重點｜選機前必看</div>
+    <div class="water-note-body">
+      台北 ／ 新北主要水源為<strong>翡翠水庫</strong>及<strong>石門水庫</strong>，原水水質全台中上，<strong>TDS 偏低（軟水）、水垢問題少</strong>。<br>
+      但北部老舊公寓管線老化是最大隱患，鉛、鐵鏽、懸浮粒子易在輸送途中混入水中。<br>
+      建議：<strong>屋齡 30 年以上 / 舊鐵管公寓 → 選含 RO 機型</strong>；新大樓不鏽鋼管線佳 → 超濾款即可。
+    </div>
+    <div class="water-note-tags">
+      <span class="wnt wnt-green">翡翠水庫：軟水、水質穩定</span>
+      <span class="wnt wnt-orange">老管線：鉛、鐵鏽潛在風險</span>
+      <span class="wnt wnt-red">屋齡 30+ 年：強烈建議 RO</span>
+    </div>
+  </div>
+</div>
+
+<!-- ── Tabs ── -->
+<div class="tabwrap">
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab('all',this)">🗂 全部品牌（7）</button>
+    <button class="tab-btn" onclick="switchTab('ro',this)">💧 含 RO（3）</button>
+    <button class="tab-btn" onclick="switchTab('nonro',this)">🔵 非 RO（4）</button>
+  </div>
+</div>
+
+<!-- ── Search ── -->
+<div class="searchwrap">
+  <input type="text" id="si" placeholder="🔍 搜尋品牌名稱或型號…" oninput="onSearch()">
+</div>
+
+<div class="page-body">
+  <div class="scenario-section" id="sec-main">
+    <div class="scene-hdr">
+      <div class="scene-icon">🚰</div>
+      <div class="scene-text">
+        <h2>廚下飲水機品牌比較</h2>
+        <p>市場前四大品牌 ＋ 千山淨水 · 北部水質適配分析</p>
+      </div>
+      <span class="scene-count" id="scene-count">5 個品牌</span>
+    </div>
+    <div class="grid" id="g-main">
+
+      <!-- ════════ B1 賀眾牌 ════════ -->
+      <div class="card" data-scene="ro" data-kw="賀眾牌 acuo uw-2262 uw-2212 廚下 冷熱 飲水機 台灣製">
+        <div class="card-hdr">
+          <div class="eicon">🏆</div>
+          <div>
+            <div class="cbrand">賀眾牌 ACUO</div>
+            <div class="cname">UW-2262HW-1 廚下型節能冷熱飲水機</div>
+          </div>
+          <div class="ro-badge ro-optional">可搭 RO</div>
+          <div class="rank-badge">B1</div>
+        </div>
+        <div class="prow">
+          <span class="pp pp-unit2">分體式</span>
+          <span class="pp pp-hot">冷＋熱</span>
+          <span class="pp pp-stored">儲熱式</span>
+          <span class="pp pp-ro">可搭 UR 系列 RO</span>
+        </div>
+        <div class="utility-row">
+          <span class="utility-label">市場地位</span>
+          <span class="utility-stars"><span class="son">★★★★★</span></span>
+          <span class="rec-badge rec-must">🔥 市佔第一</span>
+        </div>
+        <div class="spec-section">
+          <div class="spec-title">📐 規格一覽</div>
+          <div class="spec-grid">
+            <div class="spec-item">
+              <div class="spec-label">過濾精度</div>
+              <div class="spec-value">依搭配淨水器</div>
+              <div class="spec-sub">搭UR-5962可達<br>0.0001μm RO</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-label">出水模式</div>
+              <div class="spec-value">冷水＋熱水</div>
+              <div class="spec-sub">60~95°C 三段保溫<br>2.2L 熱桶</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-label">年耗材費</div>
+              <div class="spec-value">$3,000~$5,000</div>
+              <div class="spec-sub">依搭配方案<br>DIY 卡式濾芯</div>
+            </div>
+          </div>
+        </div>
+        <div class="north-row">
+          <span class="north-label">北部適配</span>
+          <span class="north-stars"><span class="son">★★★★★</span></span>
+          <span class="north-note">搭配 UR-RO，老管線完整解方</span>
+        </div>
+        <div class="price-row">
+          <span class="price-label">機器售價</span>
+          <span class="price-val">約 $23,000</span>
+          <span class="price-note">（搭配 UR-5962 RO 約另加 $20,000~$27,000）</span>
+        </div>
+        <div class="voice-score-section">
+          <div class="voice-label-text">綜合聲量</div>
+          <div class="voice-bar-wrap"><div class="voice-bg"><div class="voice-fill" style="width:0" data-w="82%"></div></div></div>
+          <div class="voice-pct">82%</div>
+          <span class="voice-grade grade-a">A級</span>
+        </div>
+        <div class="buzz">台灣飲水機市佔逾 50%，醫院、學校、政府機關指定品牌。PTT E-appliance 長年口碑第一，NSF 認證、台灣自製，品質保障最穩固。本機不含 RO，搭配 UR-5962JDG 可組成完整 RO 冷熱方案；若預算考量，UR-5902（非 RO）也是常見搭配選擇。</div>
+        <div class="pros-cons">
+          <div class="pro-box"><div class="pc-t">👍 優點</div><ul class="pc-list">
+            <li>台灣自製、NSF 認證，品質保障最高</li>
+            <li>市佔第一，全台服務網最完整</li>
+            <li>搭配 UR 系列 RO 可達最高淨化規格</li>
+            <li>節能一級，DIY 卡式濾芯換裝方便</li>
+          </ul></div>
+          <div class="con-box"><div class="pc-t">👎 劣勢</div><ul class="pc-list">
+            <li>本機不含 RO，需另購 UR 淨水器</li>
+            <li>飲水機＋RO 合購總價偏高（$45,000+）</li>
+            <li>分體式佔廚下空間較大</li>
+            <li>外觀設計較傳統，觸控介面不如競品現代</li>
+          </ul></div>
+        </div>
+        <div class="verdict">📣 台灣飲水機市佔霸主，穩定度無可挑剔。北部老管公寓搭配 UR-RO 是最完整解方，預算充裕首選。</div>
+        <a href="https://acuowater.com.tw/product/uw-2262hw-1/" target="_blank" class="card-link">🛒 前往商品頁面</a>
+      </div>
+
+      <!-- ════════ B2 櫻花 P0531 ════════ -->
+      <div class="card" data-scene="ro" data-kw="櫻花 sakura p0531 ro 廚下 淨熱飲 飲水機 一體機">
+        <div class="card-hdr">
+          <div class="eicon">🌸</div>
+          <div>
+            <div class="cbrand">台灣櫻花 SAKURA</div>
+            <div class="cname">P0531 廚下 RO 雙溫淨熱飲機</div>
+          </div>
+          <div class="ro-badge ro-builtin">✅ 內建 RO</div>
+          <div class="rank-badge">B2</div>
+        </div>
+        <div class="prow">
+          <span class="pp pp-ro">內建 RO</span>
+          <span class="pp pp-hot">熱水＋常溫 RO</span>
+          <span class="pp pp-stored">儲熱式（4L）</span>
+          <span class="pp pp-unit1">一體機</span>
+        </div>
+        <div class="utility-row">
+          <span class="utility-label">市場地位</span>
+          <span class="utility-stars"><span class="son">★★★★★</span></span>
+          <span class="rec-badge rec-must">🔥 社群聲量第一</span>
+        </div>
+        <div class="spec-section">
+          <div class="spec-title">📐 規格一覽</div>
+          <div class="spec-grid">
+            <div class="spec-item">
+              <div class="spec-label">過濾精度</div>
+              <div class="spec-value">0.0001μm RO</div>
+              <div class="spec-sub">2 道濾芯<br>PP棉 ＋ RO膜</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-label">出水模式</div>
+              <div class="spec-value">熱水＋常溫</div>
+              <div class="spec-sub">70 / 85 / 100°C<br>熱水 2.5L/min</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-label">年耗材費</div>
+              <div class="spec-value">$6,000~$7,000</div>
+              <div class="spec-sub">原廠濾芯較貴<br>五款中最高</div>
+            </div>
+          </div>
+        </div>
+        <div class="north-row">
+          <span class="north-label">北部適配</span>
+          <span class="north-stars"><span class="son">★★★★★</span></span>
+          <span class="north-note">RO 內建，老舊管線完全無憂</span>
+        </div>
+        <div class="price-row">
+          <span class="price-label">機器售價</span>
+          <span class="price-val">約 $35,000~$38,000</span>
+          <span class="price-note">（含標準安裝，北北基）</span>
+        </div>
+        <div class="voice-score-section">
+          <div class="voice-label-text">綜合聲量</div>
+          <div class="voice-bar-wrap"><div class="voice-bg"><div class="voice-fill" style="width:0" data-w="85%"></div></div></div>
+          <div class="voice-pct">85%</div>
+          <span class="voice-grade grade-a">A級</span>
+        </div>
+        <div class="buzz">PTT ／ Dcard 2025-2026 廚下飲水機討論串最高頻推薦機型。「RO 一機搞定省空間、熱水量業界最大（2.5L/min）」是最常出現的評語。AI 防滯水＋RO 膜自動沖洗是主要差異化功能，節能效率一級認證。</div>
+        <div class="pros-cons">
+          <div class="pro-box"><div class="pc-t">👍 優點</div><ul class="pc-list">
+            <li>RO ＋ 熱水一體機，安裝最簡便</li>
+            <li>熱水出水量 2.5L/min，業界最大</li>
+            <li>AI 防滯水 ＋ RO 膜自動沖洗機制</li>
+            <li>PTT / Dcard 社群討論聲量五款最高</li>
+          </ul></div>
+          <div class="con-box"><div class="pc-t">👎 劣勢</div><ul class="pc-list">
+            <li>無真正冷水（常溫非冰水）</li>
+            <li>年耗材費 $6,000~$7,000，五款最貴</li>
+            <li>僅 2 道過濾（部分用戶認為道數不足）</li>
+            <li>機器總價偏高</li>
+          </ul></div>
+        </div>
+        <div class="verdict">📣 社群聲量 No.1，RO 一體機省空間，熱水量無對手。年耗材費偏高是最主要取捨點。</div>
+        <a href="https://www.sakura.com.tw/Product/Content/8271" target="_blank" class="card-link">🛒 前往商品頁面</a>
+      </div>
+
+      <!-- ════════ B3 千山淨水 ════════ -->
+      <div class="card" data-scene="ro" data-kw="千山淨水 cswater tk-5000 rf-800 ro 廚下 飲水機 uvc">
+        <div class="card-hdr">
+          <div class="eicon">🏔️</div>
+          <div>
+            <div class="cbrand">千山淨水 CSWater</div>
+            <div class="cname">TK-5000 雙溫飲水機 ＋ RF-800 直出 RO</div>
+          </div>
+          <div class="ro-badge ro-builtin">✅ 套裝 RO</div>
+          <div class="rank-badge">B3</div>
+        </div>
+        <div class="prow">
+          <span class="pp pp-ro">直出 RO</span>
+          <span class="pp pp-hot">熱水＋常溫</span>
+          <span class="pp pp-stored">儲熱式</span>
+          <span class="pp pp-unit2">分體套裝</span>
+        </div>
+        <div class="utility-row">
+          <span class="utility-label">市場地位</span>
+          <span class="utility-stars"><span class="son">★★★★</span><span class="soff">☆</span></span>
+          <span class="rec-badge rec-strong">✅ 強推（謹慎售後）</span>
+        </div>
+        <div class="spec-section">
+          <div class="spec-title">📐 規格一覽</div>
+          <div class="spec-grid">
+            <div class="spec-item">
+              <div class="spec-label">過濾精度</div>
+              <div class="spec-value">0.0001μm RO</div>
+              <div class="spec-sub">美國陶氏 RO 膜<br>＋ UVC 0.5秒殺菌</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-label">出水模式</div>
+              <div class="spec-value">常溫＋熱水</div>
+              <div class="spec-sub">50~100°C 恆溫<br>RF-800 產水1.8L/min</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-label">年耗材費</div>
+              <div class="spec-value">$3,000~$5,000</div>
+              <div class="spec-sub">RO 膜約2~3年換<br>耗材費五款居中</div>
+            </div>
+          </div>
+        </div>
+        <div class="north-row">
+          <span class="north-label">北部適配</span>
+          <span class="north-stars"><span class="son">★★★★★</span></span>
+          <span class="north-note">RO ＋ UVC，北部老管線最高規格防護</span>
+        </div>
+        <div class="price-row">
+          <span class="price-label">套裝售價</span>
+          <span class="price-val">約 $30,000~$40,000</span>
+          <span class="price-note">（TK-5000 ＋ RF-800 套裝，含安裝）</span>
+        </div>
+        <div class="voice-score-section">
+          <div class="voice-label-text">綜合聲量</div>
+          <div class="voice-bar-wrap"><div class="voice-bg"><div class="voice-fill" style="width:0" data-w="58%"></div></div></div>
+          <div class="voice-pct">58%</div>
+          <span class="voice-grade grade-b">B級</span>
+        </div>
+        <div class="buzz">PTT E-appliance 常被拿來與賀眾、櫻花對比，技術口碑尚可。RF-800 搭載美國陶氏 RO 膜及 UVC 0.5 秒瞬殺殺菌，是五款中淨化規格最高的組合。但 PTT 有多篇服務投訴文，Dcard 也有安裝爭議，售後體驗兩極需留意。</div>
+        <div class="pros-cons">
+          <div class="pro-box"><div class="pc-t">👍 優點</div><ul class="pc-list">
+            <li>UVC 殺菌 ＋ RO，淨化規格五款最高</li>
+            <li>美國陶氏 RO 膜，業界公認品質好</li>
+            <li>RF-800 產水流量大（1.8L/min）</li>
+            <li>年耗材費合理，與賀眾相近</li>
+          </ul></div>
+          <div class="con-box"><div class="pc-t">👎 劣勢</div><ul class="pc-list">
+            <li>PTT 有多篇服務投訴、安裝爭議記錄</li>
+            <li>飲水機 ＋ RO 分購，組合安裝較複雜</li>
+            <li>TK-5000 無冰水（需 TK-6000 才有三溫）</li>
+            <li>品牌社群聲量五款中偏低</li>
+          </ul></div>
+        </div>
+        <div class="verdict">📣 技術規格紮實，UVC ＋ RO 是北部老管線最強防護組合；購前務必多確認安裝師傅與售後口碑。</div>
+        <a href="https://www.cswater.com.tw/product-tk5000rf800" target="_blank" class="card-link">🛒 前往商品頁面</a>
+      </div>
+
+      <!-- ════════ B4 3M HEAT3000 ════════ -->
+      <div class="card" data-scene="nonro" data-kw="3m heat3000 ff100 廚下 冷熱 飲水機 超濾 非ro">
+        <div class="card-hdr">
+          <div class="eicon">🔵</div>
+          <div>
+            <div class="cbrand">3M</div>
+            <div class="cname">HEAT3000 廚下觸控熱飲機 ＋ FF100 超濾淨水</div>
+          </div>
+          <div class="ro-badge ro-none">非RO 超濾</div>
+          <div class="rank-badge">B4</div>
+        </div>
+        <div class="prow">
+          <span class="pp pp-noRO">超濾 0.2μm</span>
+          <span class="pp pp-hot">冷＋熱</span>
+          <span class="pp pp-stored">儲熱式（4.2L）</span>
+          <span class="pp pp-unit2">分體式</span>
+        </div>
+        <div class="utility-row">
+          <span class="utility-label">市場地位</span>
+          <span class="utility-stars"><span class="son">★★★★</span><span class="soff">☆</span></span>
+          <span class="rec-badge rec-strong">✅ 新大樓首選</span>
+        </div>
+        <div class="spec-section">
+          <div class="spec-title">📐 規格一覽</div>
+          <div class="spec-grid">
+            <div class="spec-item">
+              <div class="spec-label">過濾精度</div>
+              <div class="spec-value">0.2μm 超濾</div>
+              <div class="spec-sub">99.99% 除菌<br>保留礦物質</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-label">出水模式</div>
+              <div class="spec-value">冷水＋熱水</div>
+              <div class="spec-sub">多段溫度設定<br>4.2L 大熱桶</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-label">年耗材費</div>
+              <div class="spec-value">$2,000~$3,000</div>
+              <div class="spec-sub">FF100 壽命 22,712L<br>五款中最低</div>
+            </div>
+          </div>
+        </div>
+        <div class="north-row">
+          <span class="north-label">北部適配</span>
+          <span class="north-stars"><span class="son">★★★★</span><span class="soff">☆</span></span>
+          <span class="north-note">新大樓佳；老舊管線建議升級 RO</span>
+        </div>
+        <div class="price-row">
+          <span class="price-label">機器售價</span>
+          <span class="price-val">約 $33,900</span>
+          <span class="price-note">（FF100 濾芯系統另計）</span>
+        </div>
+        <div class="voice-score-section">
+          <div class="voice-label-text">綜合聲量</div>
+          <div class="voice-bar-wrap"><div class="voice-bg"><div class="voice-fill" style="width:0" data-w="68%"></div></div></div>
+          <div class="voice-pct">68%</div>
+          <span class="voice-grade grade-b">B級</span>
+        </div>
+        <div class="buzz">3M 品牌信賴度高，FF100 超濾濾芯壽命長（22,712L），五款中<strong>年耗材費最低</strong>。非 RO 設計保留水中礦物質，口感較 RO 純水自然，適合不想喝純 RO 水的家庭。老舊管線用戶需留意重金屬去除能力有限。</div>
+        <div class="pros-cons">
+          <div class="pro-box"><div class="pc-t">👍 優點</div><ul class="pc-list">
+            <li>超濾保留礦物質，口感較 RO 自然</li>
+            <li>FF100 濾芯壽命最長，年耗材費最低</li>
+            <li>3M 品牌信賴度高，全台服務完整</li>
+            <li>4.2L 大熱桶，連續出熱水量充足</li>
+          </ul></div>
+          <div class="con-box"><div class="pc-t">👎 劣勢</div><ul class="pc-list">
+            <li>非 RO，無法有效去除重金屬</li>
+            <li>屋齡 30 年以上老舊管線不建議使用</li>
+            <li>HEAT3000 本體不含濾芯，需分開搭配</li>
+            <li>機器售價偏高（非 RO 但售價不便宜）</li>
+          </ul></div>
+        </div>
+        <div class="verdict">📣 北部新大樓非RO首選，濾芯壽命最長省錢；屋齡 30+ 老舊公寓請改選含 RO 機型。</div>
+        <a href="https://www.3m.com.tw/3M/zh_TW/p/d/v101271007/" target="_blank" class="card-link">🛒 前往商品頁面</a>
+      </div>
+
+      <!-- ════════ B5 愛惠浦 EVERPURE ════════ -->
+      <div class="card" data-scene="nonro" data-kw="愛惠浦 everpure hs288t bh2 廚下 熱飲機 淨水 非ro 活性碳">
+        <div class="card-hdr">
+          <div class="eicon">🌊</div>
+          <div>
+            <div class="cbrand">愛惠浦 EVERPURE（美國）</div>
+            <div class="cname">HS288T PLUS 觸控熱飲機 ＋ QL3-BH2 濾芯</div>
+          </div>
+          <div class="ro-badge ro-none">非RO 活性碳</div>
+          <div class="rank-badge">B5</div>
+        </div>
+        <div class="prow">
+          <span class="pp pp-noRO">活性碳棒濾芯</span>
+          <span class="pp pp-hot">熱水＋常溫</span>
+          <span class="pp pp-stored">儲熱式</span>
+          <span class="pp pp-unit2">分體式</span>
+        </div>
+        <div class="utility-row">
+          <span class="utility-label">市場地位</span>
+          <span class="utility-stars"><span class="son">★★★</span><span class="soff">☆☆</span></span>
+          <span class="rec-badge rec-maybe">🤔 可考慮（商用導向）</span>
+        </div>
+        <div class="spec-section">
+          <div class="spec-title">📐 規格一覽</div>
+          <div class="spec-grid">
+            <div class="spec-item">
+              <div class="spec-label">過濾精度</div>
+              <div class="spec-value">活性碳棒</div>
+              <div class="spec-sub">除氯、水垢<br>銀離子抑菌</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-label">出水模式</div>
+              <div class="spec-value">熱水＋常溫</div>
+              <div class="spec-sub">商業等級穩定出水<br>無冷水功能</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-label">年耗材費</div>
+              <div class="spec-value">$2,500~$4,000</div>
+              <div class="spec-sub">依型號搭配<br>濾芯選擇較多</div>
+            </div>
+          </div>
+        </div>
+        <div class="north-row">
+          <span class="north-label">北部適配</span>
+          <span class="north-stars"><span class="son">★★★</span><span class="soff">☆☆</span></span>
+          <span class="north-note">除氯、水垢佳；老管重金屬防護有限</span>
+        </div>
+        <div class="price-row">
+          <span class="price-label">機器售價</span>
+          <span class="price-val">約 $25,000</span>
+          <span class="price-note">（HS288T，濾芯另計）</span>
+        </div>
+        <div class="voice-score-section">
+          <div class="voice-label-text">綜合聲量</div>
+          <div class="voice-bar-wrap"><div class="voice-bg"><div class="voice-fill" style="width:0" data-w="52%"></div></div></div>
+          <div class="voice-pct">52%</div>
+          <span class="voice-grade grade-c">C級</span>
+        </div>
+        <div class="buzz">商業廚房起家的美系品牌，深耕台灣超過 30 年。台灣家用市場討論度偏低，口碑主要來自商辦與餐廳用戶。銀離子抑菌與除水垢獲肯定，但非 RO 設計對北部老管線用戶的重金屬防護效果有限。機器本體五款中售價最親民。</div>
+        <div class="pros-cons">
+          <div class="pro-box"><div class="pc-t">👍 優點</div><ul class="pc-list">
+            <li>商業等級設計，熱水出水穩定可靠</li>
+            <li>BH2 濾芯銀離子抑菌、除水垢效果佳</li>
+            <li>愛惠浦在台 30 年以上，品牌公信力高</li>
+            <li>機器本體售價五款中最親民</li>
+          </ul></div>
+          <div class="con-box"><div class="pc-t">👎 劣勢</div><ul class="pc-list">
+            <li>非 RO，老舊管線重金屬無法有效去除</li>
+            <li>台灣家用市場社群討論度五款最低</li>
+            <li>HS 系列無冷水功能（純熱飲機）</li>
+            <li>濾芯種類多但選擇複雜，一般消費者不易判斷</li>
+          </ul></div>
+        </div>
+        <div class="verdict">📣 商業口碑強、機器售價最低，但家用討論聲量最低；北部老管線用戶不建議，新大樓且重視熱水穩定的用戶可考慮。</div>
+        <a href="https://www.everbrightpurifying.com/store" target="_blank" class="card-link">🛒 前往商品頁面</a>
+      </div>
+
+      <!-- ════════ B6 櫻花 P0585（非RO）════════ -->
+      <div class="card" data-scene="nonro" data-kw="櫻花 sakura p0585 廚下 雙溫 淨熱飲 非ro 活性碳 軟水 一體機">
+        <div class="card-hdr">
+          <div class="eicon">🌸</div>
+          <div>
+            <div class="cbrand">台灣櫻花 SAKURA</div>
+            <div class="cname">P0585 廚下雙溫淨熱飲機（非RO版）</div>
+          </div>
+          <div class="ro-badge ro-none">非RO 活性碳</div>
+          <div class="rank-badge">B6</div>
+        </div>
+        <div class="prow">
+          <span class="pp pp-noRO">樹脂軟水＋活性碳</span>
+          <span class="pp pp-hot">熱水＋常溫</span>
+          <span class="pp pp-stored">儲熱式（4.2L）</span>
+          <span class="pp pp-unit1">一體機</span>
+        </div>
+        <div class="utility-row">
+          <span class="utility-label">市場地位</span>
+          <span class="utility-stars"><span class="son">★★★★</span><span class="soff">☆</span></span>
+          <span class="rec-badge rec-strong">✅ P0531 平價替代</span>
+        </div>
+        <div class="spec-section">
+          <div class="spec-title">📐 規格一覽</div>
+          <div class="spec-grid">
+            <div class="spec-item">
+              <div class="spec-label">過濾方式</div>
+              <div class="spec-value">2道非RO</div>
+              <div class="spec-sub">樹脂軟水濾心<br>＋活性碳纖維</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-label">出水模式</div>
+              <div class="spec-value">常溫＋熱水</div>
+              <div class="spec-sub">多段溫度設定<br>4.2L 熱桶</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-label">年耗材費</div>
+              <div class="spec-value">$2,000~$4,000</div>
+              <div class="spec-sub">比P0531省<br>$2,000~$3,000</div>
+            </div>
+          </div>
+        </div>
+        <div class="north-row">
+          <span class="north-label">北部適配</span>
+          <span class="north-stars"><span class="son">★★★★</span><span class="soff">☆</span></span>
+          <span class="north-note">新大樓適用；老管線建議升級P0531(RO)</span>
+        </div>
+        <div class="price-row">
+          <span class="price-label">機器售價</span>
+          <span class="price-val">約 $34,900</span>
+          <span class="price-note">（含基本安裝）</span>
+        </div>
+        <div class="voice-score-section">
+          <div class="voice-label-text">綜合聲量</div>
+          <div class="voice-bar-wrap"><div class="voice-bg"><div class="voice-fill" style="width:0" data-w="72%"></div></div></div>
+          <div class="voice-pct">72%</div>
+          <span class="voice-grade grade-b">B級</span>
+        </div>
+        <div class="buzz">P0531 的非RO平價版，同樣是廚下一體機設計。內建樹脂軟水模組為北部水質特別設計，可有效降低水垢。PTT / Dcard 討論度不如P0531，但常被當作「不想負擔RO耗材費」的替代選項。</div>
+        <div class="pros-cons">
+          <div class="pro-box"><div class="pc-t">👍 優點</div><ul class="pc-list">
+            <li>一體機省空間，安裝方便</li>
+            <li>內建樹脂軟水模組，北部水垢問題改善明顯</li>
+            <li>年耗材費比P0531低 $2,000~$3,000</li>
+            <li>4.2L 大熱桶，熱水量充足</li>
+          </ul></div>
+          <div class="con-box"><div class="pc-t">👎 劣勢</div><ul class="pc-list">
+            <li>無RO，無法去除重金屬</li>
+            <li>屋齡 30 年以上老管線不建議</li>
+            <li>活性碳過濾精度不及RO / 電吸附技術</li>
+            <li>社群討論度不如P0531</li>
+          </ul></div>
+        </div>
+        <div class="verdict">📣 P0531的非RO替代方案，新大樓水質佳的家庭最合適；有省耗材費需求可優先考慮。</div>
+        <a href="https://shop.sakura.com.tw/zh-TW/products/p0585" target="_blank" class="card-link">🛒 前往商品頁面</a>
+      </div>
+
+      <!-- ════════ B7 千山 TK-5000 + 電淨盾 IonPure Pro ════════ -->
+      <div class="card" data-scene="nonro" data-kw="千山淨水 cswater tk-5000 電淨盾 ionpure pro 廚下 雙溫 非ro 電吸附 病毒">
+        <div class="card-hdr">
+          <div class="eicon">⚡</div>
+          <div>
+            <div class="cbrand">千山淨水 CSWater</div>
+            <div class="cname">TK-5000 雙溫飲水機 ＋ 電淨盾 IonPure Pro</div>
+          </div>
+          <div class="ro-badge ro-optional">電吸附技術</div>
+          <div class="rank-badge">B7</div>
+        </div>
+        <div class="prow">
+          <span class="pp pp-ro">電吸附3.0 非RO</span>
+          <span class="pp pp-hot">熱水＋常溫</span>
+          <span class="pp pp-stored">儲熱式</span>
+          <span class="pp pp-unit2">分體套裝</span>
+        </div>
+        <div class="utility-row">
+          <span class="utility-label">市場地位</span>
+          <span class="utility-stars"><span class="son">★★★★</span><span class="soff">☆</span></span>
+          <span class="rec-badge rec-strong">✅ 新技術（待口碑驗證）</span>
+        </div>
+        <div class="spec-section">
+          <div class="spec-title">📐 規格一覽</div>
+          <div class="spec-grid">
+            <div class="spec-item">
+              <div class="spec-label">過濾方式</div>
+              <div class="spec-value">電吸附 3.0</div>
+              <div class="spec-sub">濾病毒99.99%<br>濾9種重金屬<br>保留礦物質</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-label">出水模式</div>
+              <div class="spec-value">常溫＋熱水</div>
+              <div class="spec-sub">50~100°C 恆溫<br>流量 2.5L/min</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-label">年耗材費</div>
+              <div class="spec-value">約 $5,130</div>
+              <div class="spec-sub">P4000 $2,300<br>P9000 $2,830</div>
+            </div>
+          </div>
+        </div>
+        <div class="north-row">
+          <span class="north-label">北部適配</span>
+          <span class="north-stars"><span class="son">★★★★★</span></span>
+          <span class="north-note">濾病毒＋重金屬，非RO中北部適配最高</span>
+        </div>
+        <div class="price-row">
+          <span class="price-label">套裝售價</span>
+          <span class="price-val">約 $37,800</span>
+          <span class="price-note">（TK-5000＋電淨盾套裝，官網折後價）</span>
+        </div>
+        <div class="voice-score-section">
+          <div class="voice-label-text">綜合聲量</div>
+          <div class="voice-bar-wrap"><div class="voice-bg"><div class="voice-fill" style="width:0" data-w="50%"></div></div></div>
+          <div class="voice-pct">50%</div>
+          <span class="voice-grade grade-c">C級</span>
+        </div>
+        <div class="buzz">千山最新旗艦技術，電吸附3.0填補RO與超濾之間的空白：能過濾病毒（一般活性碳做不到）、能去除9種重金屬，同時保留水中礦物質（RO做不到）。1,500G大流量、零廢水、零噪音、不插電，NSF ／ SGS認證。但市場推出時間短，PTT ／ Dcard實際口碑仍待累積，千山服務評價需事先確認。</div>
+        <div class="pros-cons">
+          <div class="pro-box"><div class="pc-t">👍 優點</div><ul class="pc-list">
+            <li>電吸附能濾病毒（超濾 ／ 活性碳做不到）</li>
+            <li>保留礦物質（RO做不到），口感更自然</li>
+            <li>可過濾9種重金屬，北部老管線防護能力強</li>
+            <li>零廢水、零噪音、不插電，節能環保</li>
+          </ul></div>
+          <div class="con-box"><div class="pc-t">👎 劣勢</div><ul class="pc-list">
+            <li>新技術，PTT ／ Dcard 長期口碑仍少</li>
+            <li>年耗材費約$5,130，非RO中最高</li>
+            <li>需搭配TK-5000熱水桶，分體安裝較複雜</li>
+            <li>千山售後服務口碑兩極，需謹慎評估</li>
+          </ul></div>
+        </div>
+        <div class="verdict">📣 技術定位「超越RO」，非RO中北部適配性最強；年耗材費偏高，建議購前多查近期服務口碑。</div>
+        <a href="https://www.cswater.com.tw/TK5000-IonPure" target="_blank" class="card-link">🛒 前往商品頁面</a>
+      </div>
+
+    </div><!-- /g-main -->
+  </div><!-- /sec-main -->
+
+  <div class="empty" id="emptyState" style="display:none">🔍 找不到符合品牌，請試試其他關鍵字</div>
+</div><!-- /page-body -->
+
+<div class="footnote">
+  ＊ 北部適配★數：以北部翡翠水庫水質為基準，老舊管線（屋齡 30+ 年）適配需求為主要評估依據。<br>
+  ＊ 綜合聲量：PTT E-appliance 板（35%）＋ Dcard 居家版（30%）＋ Mobile01（20%）＋ 電商評分（15%）加權估算，為主觀判斷值。<br>
+  ＊ 年耗材費為市場估算值，依型號及購買通路不同而異，請以各品牌官方或授權經銷商報價為準。<br>
+  ＊ 千山淨水 TK-5000（雙溫）無冰水功能；需冰水者請查詢 TK-6000（三溫）型號。
+</div>
+
+<footer>
+  辰妍生活選品｜廚下飲水機比較報告 v1 · 北部水質適配版<br>
+  資料來源：PTT E-appliance · Dcard 居家版 · Mobile01 · 各品牌官網 · 2026年6月
+</footer>
+
+<script>
+let curTab = 'all';
+
+function switchTab(t, btn) {
+  curTab = t;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  applyFilters();
+}
+
+function onSearch() { applyFilters(); }
+
+function applyFilters() {
+  const q = document.getElementById('si').value.toLowerCase().trim();
+  let total = 0;
+
+  document.querySelectorAll('.card').forEach(card => {
+    const sceneOk = curTab === 'all' || card.dataset.scene === curTab;
+    const textOk  = !q || card.dataset.kw.includes(q) || card.innerText.toLowerCase().includes(q);
+    const show    = sceneOk && textOk;
+    card.classList.toggle('hidden', !show);
+    if (show) total++;
+  });
+
+  document.getElementById('scene-count').textContent = total + ' 個品牌';
+
+  const sec = document.getElementById('sec-main');
+  sec.classList.toggle('hidden', total === 0);
+  document.getElementById('emptyState').style.display = total === 0 ? 'block' : 'none';
+}
+
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.querySelectorAll('.voice-fill').forEach(el => {
+      el.style.width = '0';
+      setTimeout(() => { el.style.width = el.dataset.w; }, 150);
+    });
+  }, 200);
+});
+</script>
+</body>
+</html>
